@@ -1,0 +1,14 @@
+{
+  "items": [
+    { "value": "2.4 billion", "text": "people live with a health condition that rehabilitation could help.", "source": "World Health Organization", "url": "https://www.who.int/news-room/fact-sheets/detail/rehabilitation" },
+    { "value": "85%", "text": "of defective parts were caught by professional inspectors in a US study. They also rejected 35% of the good ones.", "source": "See, Human Factors, 2015", "url": "https://doi.org/10.1177/0018720815602389" },
+    { "value": "395 million", "text": "workers a year are injured on the job and survive, by the ILO's global estimate.", "source": "International Labour Organization", "url": "https://www.ilo.org/resource/news/nearly-3-million-people-die-work-related-accidents-and-diseases" },
+    { "value": "+10%", "text": "net jobs at Spanish manufacturers that adopted robots, in a study covering 27 years.", "source": "Koch et al., The Economic Journal, 2021", "url": "https://doi.org/10.1093/ej/ueab009" },
+    { "value": "Under 10", "text": "skilled rehabilitation practitioners per million people in many low- and middle-income settings.", "source": "World Health Organization", "url": "https://www.who.int/news-room/fact-sheets/detail/rehabilitation" },
+    { "value": "78 million", "text": "more jobs are expected to be created than displaced worldwide by 2030.", "source": "World Economic Forum, 2025", "url": "https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/" },
+    { "value": "1 in 6", "text": "people in the world will be 60 or older by 2030.", "source": "World Health Organization", "url": "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health" },
+    { "value": "330,000", "text": "deaths a year come from accidents at work, by the ILO's estimate.", "source": "International Labour Organization", "url": "https://www.ilo.org/resource/news/nearly-3-million-people-die-work-related-accidents-and-diseases" },
+    { "value": "11 million", "text": "is how many health workers the world is projected to be short of by 2030.", "source": "World Health Organization", "url": "https://www.who.int/health-topics/health-workforce" },
+    { "value": "1940", "text": "is the dividing line: most jobs Americans do today are in specialties that didn't exist before it.", "source": "Autor et al., 2024", "url": "https://doi.org/10.1093/qje/qjae008" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "logo": "assets/img/logo.jpg",
+  "company": "INVENTRA Solutions",
+  "email": "inventradas@gmail.com",
+  "phone": "+92 336 9462000",
+  "phone_href": "+923369462000",
+  "visits_code": "inventra",
+  "form_key": "81ef898d-9d72-487a-9755-b603da77dc54",
+  "location": "Peshawar, Pakistan · working with clients worldwide",
+  "response_time": "Within one business day",
+  "linkedin": "#",
+  "github": "#",
+  "x": "#",
+  "hero_badge": "AI defect detection on high-speed lines · Special-purpose machines · Medical devices",
+  "hero_title_before": "Machines that pack, wind &",
+  "hero_title_accent": "heal",
+  "hero_title_after": "engineered end to end.",
+  "hero_lead": "We build machines that do the hard, repetitive work, so people don't have to. One team handles the mechanical design, PLC control, AI inspection, firmware and HMI, for pharmaceutical, medical and industrial clients.",
+  "hero_typewriter": [
+    "Pharmaceutical packaging automation",
+    "PLC retrofit of imported machines",
+    "Rehabilitation & medical devices",
+    "Siemens · Mitsubishi · ESP32",
+    "SolidWorks design to commissioning"
+  ],
+  "hero_video": "assets/video/projects/tube-winding-retrofit-loop.mp4.vid",
+  "hero_poster": "assets/img/projects/tube-winding-retrofit/poster.jpg",
+  "showreel": "",
+  "stats": [
+    { "value": "2", "suffix": "", "label": "Patent applications filed in 2026" },
+    { "value": "75", "suffix": "%", "label": "Less manual labour on syringe packing (4 → 1 operators)" },
+    { "value": "6", "suffix": "", "label": "Motion axes re-engineered on a single imported machine" },
+    { "value": "3", "suffix": "", "label": "Control ecosystems in production: Siemens, Mitsubishi, ESP32" }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "items": [
+    {
+      "slug": "syringe-packing-line",
+      "seo_title": "Syringe Packing Machine: Automated Blister-to-Carton Line | INVENTRA",
+      "seo_description": "How we built an automatic syringe packing machine for UNISA Pharmaceutical in Pakistan. It counts, flips, stacks and cartons blister packs with one operator, not four.",
+      "title": "Automated Syringe Blister-to-Carton Packing Line",
+      "client": "UNISA Pharmaceutical",
+      "location": "Pakistan",
+      "year": "2026",
+      "status": "Patent pending",
+      "category": "automation",
+      "badge": "Pharma Automation",
+      "shape": "cube",
+      "featured": true,
+      "image": "assets/img/projects/syringe-packing-line/hero.webp",
+      "image_fit": "contain",
+      "video": "assets/video/projects/syringe-packing-line.mp4.vid",
+      "video_loop": "assets/video/projects/syringe-packing-line-loop.mp4.vid",
+      "video_poster": "assets/img/projects/syringe-packing-line/poster.jpg",
+      "video_duration": "0:19",
+      "video_portrait": true,
+      "video_caption": "Filmed on site at UNISA Pharmaceutical",
+      "description": "A conveyor cell that counts, orients, batches and drops blister-packed syringes into cartons, so one operator now runs a station that took four.",
+      "summary": "UNISA's secondary packaging was fully manual: four people per station counting, flipping and stacking blister packs by hand. We designed and built a conveyor-based cell that does all of it automatically, from the first sensor to a filled 100-syringe carton.",
+      "result": "4 → 1 operators per station",
+      "metrics": [
+        { "value": "4 → 1", "label": "Operators per packing station" },
+        { "value": "100", "label": "Syringes per carton, counted automatically" },
+        { "value": "~100 s", "label": "Carton cycle, adjustable through the VFD" },
+        { "value": "11", "label": "Sensors in the closed control loop" }
+      ],
+      "tags": ["Siemens S7-1200", "TIA Portal · SCL", "Web HMI", "Closed-loop stepper", "Pneumatics", "VFD", "SolidWorks"],
+      "challenge": "Blister-packed syringes reached each packing station on a conveyor, where four operators picked every pack, checked its orientation, counted it and placed it into a carton. The work was slow and easy to get wrong, and the cost grew with every new line. UNISA needed an affordable machine that could count without misses, orient every alternate pack so the layers nest, and fill cartons without stopping the belt, while still meeting pharmaceutical hygiene requirements.",
+      "solution": [
+        "**Multi-strip conveyor.** Narrow belts run on grooved Teflon rollers with stainless shafts, leaving gaps so the flipper can work from underneath while the belt keeps moving.",
+        "**V-flipper on a closed-loop NEMA 23 stepper.** Odd/even batch logic picks which packs to rotate 180° about their axis. The flip happens on the fly, with no missed steps and no conveyor stop.",
+        "**Sensor-based counting.** Photoelectric sensors at each station register every pack in the PLC, with no misses and no double counts.",
+        "**Two-stage batching.** 5-pack layers collect in a stacking box. A 220 mm double-acting cylinder retracts its plate and drops each layer into the carton below. 20 layers make one 100-syringe carton.",
+        "**Side-shifter.** A short-stroke cylinder nudges every alternate pack sideways so the stacked layers sit with no air gaps.",
+        "**Carton handling.** A secondary conveyor under the stacking box brings empty cartons into place, servo-driven stoppers hold them during filling and release them when full.",
+        "**Siemens S7-1200 (CPU 1215C) in SCL.** Three parallel state machines (flipper, side-shifter, stack-drop) run from one function block next to the motion block, in TIA Portal.",
+        "**Web HMI on the PLC.** A custom HTML/JS interface served by the PLC's own web server replaces a separate HMI panel. Tabs: Auto, Manual, Calibrate, Status, Troubleshoot. Timings and thresholds can be changed while running, and live counters show batches, boxes, flips and shifts."
+      ],
+      "gallery": [
+        { "src": "assets/img/projects/syringe-packing-line/primary-conveyor.jpg", "caption": "Primary multi-strip conveyor", "wide": true },
+        { "src": "assets/img/projects/syringe-packing-line/stacking-box.jpg", "caption": "Stacking box, retracting plate" },
+        { "src": "assets/img/projects/syringe-packing-line/side-shifter.jpg", "caption": "Side-shifting mechanism" },
+        { "src": "assets/img/projects/syringe-packing-line/strip-conveyor.jpg", "caption": "Strip belts on grooved rollers" },
+        { "src": "assets/img/projects/syringe-packing-line/drive-system.jpg", "caption": "Central drive system" },
+        { "src": "assets/img/projects/syringe-packing-line/tia-portal.jpg", "caption": "S7-1215C configuration in TIA Portal", "wide": true }
+      ],
+      "hmi_intro": "The operator panel is an Android touchscreen mounted at the line. It shows a web HMI served straight from the S7-1200, with 13 screens: operators start and stop the line, drive each mechanism by hand, and follow production and maintenance live. Shown here with sample data.",
+      "hmi": [
+        { "src": "assets/img/projects/syringe-packing-line/hmi-overview.jpg", "caption": "Overview: line control, live counts and shift progress" },
+        { "src": "assets/img/projects/syringe-packing-line/hmi-manual.jpg", "caption": "Manual control: flipper, conveyor and cylinders" },
+        { "src": "assets/img/projects/syringe-packing-line/hmi-maintenance.jpg", "caption": "Maintenance: wear estimate and weekly checklist" }
+      ],
+      "team": "Inventors: Zubair Ahmad Khan, Saad Khan, Hasnain Javed (University of Engineering & Technology, Peshawar)."
+    },
+    {
+      "slug": "rehabilitation-device",
+      "seo_title": "Leg Rehabilitation Machine: Straight Leg Raise & Ankle | INVENTRA",
+      "seo_description": "A motorised lower-limb rehabilitation device from Peshawar, Pakistan: straight-leg-raise and ankle therapy, clinician-set limits and redundant safety sensing.",
+      "title": "Dual-Mode Lower-Limb Rehabilitation System",
+      "client": "UET Peshawar · clinical unit",
+      "location": "Peshawar, Pakistan",
+      "year": "2026",
+      "status": "Patent pending",
+      "category": "medical",
+      "badge": "Medical Device",
+      "shape": "ml",
+      "featured": true,
+      "image": "assets/img/projects/rehabilitation-device/hero.jpg",
+      "image_fit": "cover",
+      "product": "Affinique Mobility Solutions",
+      "video": "assets/video/projects/rehabilitation-device.mp4.vid",
+      "video_loop": "assets/video/projects/rehabilitation-device-loop.mp4.vid",
+      "video_poster": "assets/img/projects/rehabilitation-device/poster.jpg",
+      "video_duration": "1:38",
+      "video_portrait": false,
+      "video_caption": "Product film · Affinique Mobility Solutions",
+      "description": "An automated hamstring stretcher that delivers straight-leg-raise and ankle therapy, alone or combined, with safety logic that still holds if a sensor fails.",
+      "summary": "A motorised, two-joint rehabilitation device for passive range-of-motion therapy at the hip/knee (Straight Leg Raise) and the ankle (dorsiflexion and plantarflexion). It runs unattended under clinician-set limits and stays safe through pauses, blocked moves and controller restarts.",
+      "result": "4 therapy modes · redundant safety sensing",
+      "metrics": [
+        { "value": "4", "label": "Therapy modes: simultaneous, sequential, SLR-only, ankle-only" },
+        { "value": "2×", "label": "Independent ankle sensors with a disagreement fault" },
+        { "value": "13", "label": "Tunable parameters plus Mild, Moderate and Deep presets" },
+        { "value": "3", "label": "Control channels: touchscreen, remote, smartphone app" }
+      ],
+      "tags": ["ESP32-S3", "LVGL touch UI", "Stepper + DC motion", "Wireless split control", "Flutter app", "WebSocket", "SolidWorks", "3D printing"],
+      "challenge": "Passive range-of-motion therapy is repetitive and needs a therapist present. Automating it across two joints is hard: every patient needs their own angle, hold and speed limits, the hip and ankle have to be coordinated in clinically meaningful ways, and the machine must never go past a safe angle, even if a sensor fails, the session is paused or a controller reboots mid-session.",
+      "solution": [
+        "**Split electronic architecture.** A Control Module (ESP32-S3) at the frame drives the motors and reads the sensors. A separate Display Module (ESP32-S3, 480×272 capacitive touchscreen, 7-screen LVGL interface) mounts wherever the patient or clinician needs it. The two talk wirelessly.",
+        "**Two actuated joints.** A lead-screw stepper carriage moves the leg for Straight Leg Raise. A geared DC motor on an H-bridge drives the ankle between dorsiflexion and plantarflexion targets, each with its own hold time.",
+        "**Four clinical modes.** Simultaneous, sequential (ankle cycles while the leg is held at peak), hip-only and ankle-only. Sessions can end by time or by cycle count.",
+        "**Redundant ankle sensing.** Two independent potentiometers sit on the same joint. Motion stops if either reaches the limit, and a fault is raised if they disagree.",
+        "**Safety beyond the sensor.** A software ankle limit tighter than the sensor's own range. The leg carriage slows automatically in the higher-risk upper range. A step-budget stall detector catches blocked moves. Approach-and-stop targeting prevents hunting at the end of each move.",
+        "**One state machine, three inputs.** Touchscreen, wired remote and a Flutter smartphone app (over a WebSocket bridge) all drive the same motion controller without conflicts, with live angle and session telemetry streamed back.",
+        "**Clinic-ready mechanics.** Designed in SolidWorks, with 3D-printed covers and dorsiflexion parts, built into a padded treatment table."
+      ],
+      "gallery": [
+        { "src": "assets/img/projects/rehabilitation-device/render-1.jpg", "caption": "Full system, SolidWorks render", "wide": true },
+        { "src": "assets/img/projects/rehabilitation-device/render-3.jpg", "caption": "Straight Leg Raise: leg arm lifted" },
+        { "src": "assets/img/projects/rehabilitation-device/render-4.jpg", "caption": "Backrest raised, leg arm at rest" }
+      ],
+      "team": "Inventors: Zubair Ahmad Khan, Saad Khan, Hasnain Javed, Abdul Haseeb, Hameed Noor (University of Engineering & Technology, Peshawar)."
+    },
+    {
+      "slug": "tube-winding-retrofit",
+      "seo_title": "Modifying an Imported Tube-Winding Machine: Case Study | INVENTRA",
+      "seo_description": "How we modified an undocumented six-axis Chinese tube-winding machine for Frontier Pharmaceuticals in Peshawar so it could run a lower-cost production method.",
+      "title": "Imported Tube-Winding Machine: Modified for a Lower-Cost Method",
+      "client": "Frontier Pharmaceuticals",
+      "location": "Peshawar, Pakistan",
+      "year": "2026",
+      "status": "Modified · in production",
+      "category": "retrofit",
+      "badge": "Machine Retrofit",
+      "shape": "chip",
+      "featured": true,
+      "image": "assets/img/projects/tube-winding-retrofit/poster.jpg",
+      "image_fit": "cover",
+      "video": "assets/video/projects/tube-winding-retrofit.mp4.vid",
+      "video_loop": "assets/video/projects/tube-winding-retrofit-loop.mp4.vid",
+      "video_poster": "assets/img/projects/tube-winding-retrofit/poster.jpg",
+      "video_duration": "0:42",
+      "video_portrait": false,
+      "video_caption": "Running on the production floor at Frontier Pharmaceuticals",
+      "description": "An imported two-station, six-axis winding machine built around a raw material that had become too expensive. We modified it to run a different, lower-cost method, starting from an undocumented control program.",
+      "summary": "Frontier Pharmaceuticals' imported tube-winding machine was built around one raw material, and that material had become too expensive to keep buying. Frontier asked us to modify the machine for another method. With no documentation to work from, we first recovered how the machine works from its own program, then changed it for the new process. It is now back in production.",
+      "result": "Modified for a lower-cost method · in production",
+      "metrics": [
+        { "value": "6", "label": "Motion axes: 3 pulse axes, 3 positioning modules" },
+        { "value": "2", "label": "Mirrored winding stations, left and right" },
+        { "value": "448", "label": "Pages of original program read and mapped" },
+        { "value": "0", "label": "Pages of usable documentation to start from" }
+      ],
+      "tags": ["Mitsubishi FX3U", "GX Works2", "Xinje HMI", "Servo & positioning modules", "Reverse engineering"],
+      "challenge": "The machine came from China with a Mitsubishi FX3U/FX3UC controller, a bilingual Xinje touch panel and no usable documentation. It was designed around one raw material, and that material was too expensive to keep using. Frontier wanted the machine modified for a different, cheaper method, but nobody on site knew how its control program worked, so there was nothing they could safely change.",
+      "solution": [
+        "**Recovered how it works.** With no documentation, we read the original 448-page program and mapped both mirrored stations, their start-up sequences, three built-in pulse axes and three external positioning modules.",
+        "**Mapped the panel by observation.** The touch panel's project file is a closed binary, so its START, RESET and STOP buttons were traced to the program by watching which bits responded.",
+        "**Modified it for the new method.** With the logic understood, we changed the control program so the machine runs the lower-cost method, checking each change against how the machine actually ran.",
+        "**Back in production.** The modified machine is running on Frontier's production floor.",
+        "**Next phase: safety.** We have specified an interlock that blocks the rotary from turning into extended plate cylinders, gated at a single output so it cannot be bypassed."
+      ],
+      "gallery": [
+        { "src": "assets/img/projects/tube-winding-retrofit/station-left.jpg", "caption": "Back in production at Frontier Pharmaceuticals", "wide": true }
+      ],
+      "team": ""
+    }
+  ]
+}

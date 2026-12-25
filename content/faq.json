@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "q": "Can you take a project from an idea to a working machine?", "a": "Yes, that is what we do best. We handle mechanical design, fabrication drawings, control panel and wiring, PLC or embedded software, HMI, and commissioning. You deal with one team that owns the whole system, so nothing falls between disciplines." },
+    { "q": "Our imported machine has no documentation. Can you still work on it?", "a": "Usually, yes. We recover the logic from the PLC itself, map the I/O and HMI by observation, and then repair the program or modify the machine for a new product, material or method. Our Frontier Pharmaceuticals tube-winder, modified to run a lower-cost method, is a worked example." },
+    { "q": "Which control platforms do you work with?", "a": "Siemens S7-1200 with TIA Portal, Mitsubishi FX-series with GX Works2, Xinje HMIs, and ESP32/ESP32-S3 for embedded and medical devices. We pick the platform to suit your plant, spares and budget, not our habits." },
+    { "q": "Do you work with clients outside Pakistan?", "a": "Yes. Design, programming and most testing happen remotely, and we document everything so that commissioning and support can be done on site or remotely, whichever suits you." },
+    { "q": "Who owns the designs and code?", "a": "You do. On delivery you receive the full CAD, drawings, PLC and firmware source, and documentation. We sign an NDA before any detailed technical discussion." },
+    { "q": "How do you price a project?", "a": "After a short discovery call and a look at your product or machine, we send a fixed-price proposal with milestones for well-defined work. Exploratory R&D and support can be billed on time and materials." }
+  ]
+}

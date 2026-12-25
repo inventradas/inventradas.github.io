@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Share images (build tool)</title><base href="/">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#07090d;color:#fff;font-family:Inter,sans-serif;position:relative}
+.pic{position:absolute;right:0;top:0;width:560px;height:630px;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#07090d 54%,rgba(7,9,13,.55) 70%,rgba(7,9,13,0) 100%)}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 90% at 0 0,rgba(45,212,191,.2),transparent 70%)}
+.in{position:absolute;inset:60px 64px;display:flex;flex-direction:column;justify-content:space-between}
+.br{display:flex;align-items:center;gap:18px;font:700 34px 'Space Grotesk';letter-spacing:.02em}.br img{width:60px;height:60px;border-radius:14px}.br i{font-style:normal;color:#2dd4bf}
+h1{font:600 68px/1.05 'Space Grotesk';letter-spacing:-.035em;max-width:660px;text-wrap:balance}
+p{font-size:27px;line-height:1.4;color:#b9c4d2;max-width:600px;margin-top:22px}
+.row{position:absolute;right:-30px;top:120px;display:flex;gap:22px}
+</style></head><body>
+<div id="pic"></div><div class="glow"></div><div class="in"><div class="br"><img src="assets/img/logo.jpg" alt=""><span>INVEN<i>TRA</i></span></div><div><h1 id="t"></h1><p id="d"></p></div></div>
+<script>
+const P='assets/img/projects/',K={
+home:['We build machines that do the hard, repetitive work.','Special-purpose machines, PLC automation and AI inspection. Peshawar, Pakistan.',P+'syringe-packing-line/poster.jpg'],
+syringe:['Automated syringe packing line','Counts, stacks and cartons blister packs for UNISA Pharmaceutical.',P+'syringe-packing-line/poster.jpg'],
+rehab:['Lower-limb rehabilitation device','Straight-leg-raise and ankle therapy inside limits a clinician sets.',P+'rehabilitation-device/poster.jpg'],
+tube:['Imported tube-winder, modified for a lower-cost method','Six axes, no documentation. Now in production at Frontier Pharmaceuticals.',P+'tube-winding-retrofit/poster.jpg'],
+purpose:['Are machines taking human jobs?','The evidence on both sides, with every source linked.',P+'tube-winding-retrofit/station-left.jpg'],
+insights:['Notes from the workshop','Practical articles on machines, automation and inspection.',P+'tube-winding-retrofit/poster.jpg'],
+challenge:['Can you beat the inspection line?','30 seconds. 12 defects. A new line every day.','']};
+const k=new URLSearchParams(location.search).get('k')||'home',c=K[k];t.textContent=c[0];d.textContent=c[1];
+const syr=(cap,crack)=>`<svg width="120" height="390" viewBox="0 0 120 390"><rect x="2" y="2" width="116" height="386" rx="20" fill="#131b26" stroke="#334155" stroke-width="2"/>${cap?'<rect x="52" y="30" width="16" height="78" rx="5" fill="#fb923c"/>':'<path d="M60 36v72" stroke="#cbd5e1" stroke-width="3"/>'}<rect x="48" y="106" width="24" height="14" rx="3" fill="#e2e8f0"/><rect x="38" y="118" width="44" height="150" rx="6" fill="#94a3b855" stroke="#cbd5e1" stroke-width="2"/><rect x="42" y="172" width="36" height="12" fill="#334155"/><rect x="54" y="184" width="12" height="140" fill="#a9b8d0"/><rect x="30" y="266" width="60" height="9" rx="4" fill="#e2e8f0"/><rect x="38" y="322" width="44" height="10" rx="4" fill="#e2e8f0"/>${crack?'<path d="M44 140l14 16-8 16 20 20-10 26" stroke="#0b0f15" stroke-width="5" fill="none"/>':''}</svg>`;
+pic.innerHTML=c[2]?`<img class="pic" src="${c[2]}" alt=""><div class="shade"></div>`:`<div class="row">${syr(1)}${syr(0)}${syr(1)}${syr(1,1)}</div>`;
+</script></body></html>

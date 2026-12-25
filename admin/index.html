@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>INVENTRA — Content Admin</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    body{overflow-y:auto}
+    .login{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1.5rem;background:#05080f;overflow:hidden}
+    .login::before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,.25),transparent 45%),radial-gradient(circle at 70% 60%,rgba(139,92,246,.25),transparent 45%);filter:blur(50px)}
+    .login-box{position:relative;z-index:1;width:440px;max-width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:clamp(1.8rem,4vw,2.6rem);text-align:center;box-shadow:var(--shadow-2)}
+    .login-box .mark{width:54px;height:54px;margin:0 auto 1.1rem}
+    .login-box h1{font-size:1.5rem;margin-bottom:.4rem}
+    .login-box .sub{color:var(--text-muted);font-size:.92rem;margin-bottom:1.6rem}
+    .login-box input{margin-bottom:.9rem;font-family:var(--font-mono);font-size:.85rem}
+    .login-help{margin-top:1.3rem;font-size:.78rem;color:var(--text-muted);line-height:1.7}
+    .login-help a{color:var(--cyan)}
+    .app{display:none;min-height:100vh}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem clamp(1rem,3vw,2rem);background:rgba(7,11,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topbar .brand{font-size:1.05rem}
+    .topbar .mark{width:30px;height:30px}
+    .topbar .right{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .repo-chip{font-family:var(--font-mono);font-size:.74rem;color:var(--text-muted);background:var(--surface-2);border:1px solid var(--line);padding:.4rem .7rem;border-radius:8px}
+    .wrap{max-width:980px;margin:0 auto;padding:clamp(1.2rem,3vw,2.2rem)}
+    .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.6rem;border-bottom:1px solid var(--line);padding-bottom:0}
+    .tab{padding:.7rem 1.1rem;border:0;background:none;color:var(--text-muted);font-family:var(--font-display);font-weight:600;font-size:.95rem;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+    .tab:hover{color:#fff}
+    .tab.active{color:#fff;border-bottom-color:var(--cyan)}
+    .panel{display:none}.panel.active{display:block}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
+    .panel-head h2{font-size:1.4rem}
+    .panel-head p{font-size:.88rem;margin-top:.2rem}
+    .editor-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;margin-bottom:1.1rem;position:relative}
+    .editor-card .row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+    .editor-card .row-head .idx{font-family:var(--font-mono);font-size:.78rem;color:var(--cyan)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+    .field label{font-size:.78rem}
+    .btn-danger{background:rgba(245,80,80,.12);border:1px solid rgba(245,80,80,.3);color:#ff9b9b;padding:.45rem .8rem;border-radius:9px;font-size:.82rem;cursor:pointer;font-weight:600}
+    .btn-danger:hover{background:rgba(245,80,80,.2)}
+    .toasts{position:fixed;bottom:1.2rem;right:1.2rem;z-index:200;display:flex;flex-direction:column;gap:.6rem}
+    .toast{padding:.8rem 1.1rem;border-radius:11px;font-size:.88rem;font-weight:500;box-shadow:var(--shadow-2);animation:fadeIn .3s ease}
+    .toast.ok{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:var(--cyan-bright)}
+    .toast.err{background:rgba(245,80,80,.12);border:1px solid rgba(245,80,80,.35);color:#ff9b9b}
+    .toast.info{background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text)}
+    .savebar{position:sticky;bottom:0;background:linear-gradient(transparent,rgba(7,11,22,.95) 30%);padding:1.2rem 0 .4rem;display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+    .muted-help{font-size:.78rem;color:var(--text-muted)}
+    .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-top-color:#04121b;border-radius:50%;display:inline-block;animation:spin-slow .7s linear infinite;vertical-align:-3px}
+    @media(prefers-reduced-motion:no-preference){@keyframes spin-slow{to{transform:rotate(360deg)}}}
+  </style>
+</head>
+<body class="noise">
+
+<!-- ===== LOGIN ===== -->
+<div class="login" id="login">
+  <div class="login-box">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="15" fill="#0e1525" stroke="rgba(148,173,210,.22)" stroke-width="2"/><path d="M22 18l12 14-12 14" fill="none" stroke="#22d3ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 32h6" stroke="#5eeaff" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="18" r="3.4" fill="#0e1525" stroke="#22d3ee" stroke-width="2"/><circle cx="34" cy="32" r="3.4" fill="#0e1525" stroke="#3b82f6" stroke-width="2"/><circle cx="22" cy="46" r="3.4" fill="#0e1525" stroke="#8b5cf6" stroke-width="2"/><circle cx="48" cy="32" r="3.6" fill="#8b5cf6"/></svg>
+    <h1>INVENTRA Admin</h1>
+    <p class="sub">Connect with a GitHub token to manage your site content.</p>
+    <input class="input" type="password" id="tokenInput" placeholder="github_pat_… or ghp_…" autocomplete="off">
+    <input class="input" type="text" id="repoInput" placeholder="owner/repo" value="inventradas/inventradas.github.io">
+    <button class="btn btn-primary btn-block" id="loginBtn" onclick="handleLogin()">Connect to GitHub</button>
+    <div class="login-help">
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained token →</a><br>
+      Give it <strong>Contents: Read &amp; write</strong> on this repo only.<br>
+      Your token is stored only in this browser and used solely with GitHub's API.
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="app" id="app">
+  <div class="topbar">
+    <a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="15" fill="#0e1525" stroke="rgba(148,173,210,.22)" stroke-width="2"/><path d="M22 18l12 14-12 14" fill="none" stroke="#22d3ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 32h6" stroke="#5eeaff" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="18" r="3.4" fill="#0e1525" stroke="#22d3ee" stroke-width="2"/><circle cx="34" cy="32" r="3.4" fill="#0e1525" stroke="#3b82f6" stroke-width="2"/><circle cx="22" cy="46" r="3.4" fill="#0e1525" stroke="#8b5cf6" stroke-width="2"/><circle cx="48" cy="32" r="3.6" fill="#8b5cf6"/></svg><span class="name"><span class="row"><b>INVEN</b><i>TRA</i></span><span class="tag">Admin</span></span></a>
+    <div class="right">
+      <span class="repo-chip" id="repoChip"></span>
+      <a class="btn btn-ghost btn-sm" href="../index.html" target="_blank">View site ↗</a>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="settings" onclick="switchTab('settings')">Home &amp; contact</button>
+      <button class="tab" data-tab="services" onclick="switchTab('services')">Services</button>
+      <button class="tab" data-tab="projects" onclick="switchTab('projects')">Projects</button>
+      <button class="tab" data-tab="testimonials" onclick="switchTab('testimonials')">Testimonials</button>
+      <button class="tab" data-tab="blog" onclick="switchTab('blog')">Blog</button>
+      <button class="tab" data-tab="faq" onclick="switchTab('faq')">FAQ</button>
+      <button class="tab" data-tab="media" onclick="switchTab('media')">Media</button>
+    </div>
+
+    <!-- SETTINGS -->
+    <section class="panel active" id="panel-settings">
+      <div class="panel-head"><div><h2>Business details</h2><p class="muted">Contact info &amp; social links shown across the site.</p></div></div>
+      <div class="editor-card" id="settingsForm"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveSettings" onclick="saveSettings()">Save changes</button></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="panel" id="panel-projects">
+      <div class="panel-head"><div><h2>Projects</h2><p class="muted">Your portfolio cards (projects page + home).</p></div><button class="btn btn-ghost btn-sm" onclick="addProject()">+ Add project</button></div>
+      <div id="projectsList"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveProjects" onclick="saveProjects()">Save changes</button></div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="panel" id="panel-blog">
+      <div class="panel-head"><div><h2>Blog posts</h2><p class="muted">Insights articles (list + individual posts).</p></div><button class="btn btn-ghost btn-sm" onclick="addPost()">+ Add post</button></div>
+      <div id="blogList"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveBlog" onclick="saveBlog()">Save changes</button></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="panel" id="panel-services">
+      <div class="panel-head"><div><h2>Services</h2><p class="muted">The services shown on the home + services pages.</p></div><button class="btn btn-ghost btn-sm" onclick="addService()">+ Add service</button></div>
+      <div id="servicesList"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveServices" onclick="saveServices()">Save changes</button></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="panel" id="panel-testimonials">
+      <div class="panel-head"><div><h2>Testimonials</h2><p class="muted">Client quotes on the home page.</p></div><button class="btn btn-ghost btn-sm" onclick="addTestimonial()">+ Add testimonial</button></div>
+      <div id="testimonialsList"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveTestimonials" onclick="saveTestimonials()">Save changes</button></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="panel" id="panel-faq">
+      <div class="panel-head"><div><h2>FAQ</h2><p class="muted">Questions on the home + services pages.</p></div><button class="btn btn-ghost btn-sm" onclick="addFaq()">+ Add question</button></div>
+      <div id="faqList"><p class="muted">Loading…</p></div>
+      <div class="savebar"><button class="btn btn-primary" id="saveFaq" onclick="saveFaq()">Save changes</button></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section class="panel" id="panel-media">
+      <div class="panel-head"><div><h2>Media — upload images &amp; videos</h2><p class="muted">Upload a logo, photo or short clip, then copy the path to use anywhere (project image, project video, or hero background).</p></div></div>
+      <div class="editor-card">
+        <div class="field"><label>Choose an image or short video</label><input type="file" id="mediaFile" accept="image/*,video/*" class="input"></div>
+        <button class="btn btn-primary" id="mediaBtn" onclick="doMediaUpload()">Upload</button>
+        <div id="mediaResult" style="margin-top:1rem"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="../assets/js/vid-core.js"></script>
+<script>
+const API = 'https://api.github.com';
+const CONFIG = { token: null, repo: null, branch: 'main' };
+const FILES = { settings: 'content/settings.json', projects: 'content/projects.json', blog: 'content/blog.json', services: 'content/services.json', testimonials: 'content/testimonials.json', faq: 'content/faq.json' };
+const SHA = {};      // current sha per file
+const DATA = {};     // loaded json per key
+
+const $ = (s, c=document) => c.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const b64encode = str => btoa(unescape(encodeURIComponent(str)));
+const b64decode = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g,''))));
+
+function toast(msg, type='info'){
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.textContent = msg;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(()=>t.remove(),400); }, 3500);
+}
+
+/* ---------- AUTH ---------- */
+function handleLogin(){
+  const token = $('#tokenInput').value.trim();
+  const repo = $('#repoInput').value.trim();
+  if(!token || !repo){ toast('Enter a token and repo.', 'err'); return; }
+  const btn = $('#loginBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Connecting…';
+  CONFIG.token = token; CONFIG.repo = repo;
+  ghFetch(`/repos/${repo}`).then(async r => {
+    if(r.ok){
+      const info = await r.json(); CONFIG.branch = info.default_branch || 'main';
+      localStorage.setItem('inv_token', token); localStorage.setItem('inv_repo', repo);
+      $('#login').style.display='none'; $('#app').style.display='block';
+      $('#repoChip').textContent = repo;
+      loadAll();
+    } else {
+      toast(r.status===401?'Invalid token.':'Repo not found or no access.', 'err');
+      btn.disabled=false; btn.textContent='Connect to GitHub';
+    }
+  }).catch(()=>{ toast('Network error.', 'err'); btn.disabled=false; btn.textContent='Connect to GitHub'; });
+}
+function logout(){ localStorage.removeItem('inv_token'); localStorage.removeItem('inv_repo'); location.reload(); }
+
+function ghFetch(path, opts={}){
+  return fetch(API+path, { ...opts, headers: { 'Authorization':`Bearer ${CONFIG.token}`, 'Accept':'application/vnd.github+json', ...(opts.headers||{}) } });
+}
+
+/* ---------- LOAD / SAVE FILES ---------- */
+async function loadFile(key){
+  const res = await ghFetch(`/repos/${CONFIG.repo}/contents/${FILES[key]}?ref=${CONFIG.branch}`);
+  if(!res.ok) throw new Error('load '+key);
+  const j = await res.json();
+  SHA[key] = j.sha;
+  return JSON.parse(b64decode(j.content));
+}
+async function saveFile(key, obj, msg){
+  const body = { message: msg, content: b64encode(JSON.stringify(obj, null, 2) + '\n'), branch: CONFIG.branch };
+  if(SHA[key]) body.sha = SHA[key];
+  const res = await ghFetch(`/repos/${CONFIG.repo}/contents/${FILES[key]}`, { method:'PUT', body: JSON.stringify(body) });
+  if(!res.ok){ const e = await res.json().catch(()=>({})); throw new Error(e.message || ('save '+key)); }
+  const j = await res.json(); SHA[key] = j.content.sha;
+}
+
+async function loadAll(){
+  const step = async (key, after) => { try { after(await loadFile(key)); } catch(e){ /* file may not exist yet — skip */ } };
+  await step('settings', d => { DATA.settings = d; renderSettings(); });
+  await step('services', d => { DATA.services = d.items || []; renderServices(); });
+  await step('projects', d => { DATA.projects = d.items || []; renderProjects(); });
+  await step('testimonials', d => { DATA.testimonials = d.items || []; renderTestimonials(); });
+  await step('blog', d => { DATA.blog = d.posts || []; renderBlog(); });
+  await step('faq', d => { DATA.faq = d.items || []; renderFaq(); });
+  toast('Loaded. Edit any tab and hit Save — changes go live in ~1 min.', 'ok');
+}
+
+/* ---------- SETTINGS ---------- */
+function field(label, id, val, ph=''){ return `<div class="field"><label>${label}</label><input class="input" id="${id}" value="${esc(val)}" placeholder="${ph}"></div>`; }
+function renderSettings(){
+  const s = DATA.settings || {};
+  const tw = (s.hero_typewriter||[]).join('\n');
+  const stats = (s.stats||[]).map((st,i)=>`
+    <div class="grid2 statrow" style="gap:.6rem;margin-bottom:.4rem">
+      <div class="field"><label>Stat ${i+1} value</label><input class="input statv" value="${esc(st.value)}"></div>
+      <div class="field"><label>Suffix</label><input class="input statx" value="${esc(st.suffix||'')}"></div>
+      <div class="field" style="grid-column:1/-1"><label>Label</label><input class="input statl" value="${esc(st.label)}"></div>
+    </div>`).join('');
+  $('#settingsForm').innerHTML = `
+    <h3 style="margin-bottom:.9rem">Logo</h3>
+    <div class="field"><label>Logo image — used in the header, footer &amp; loading screen (one place changes all)</label>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <input class="input" id="s_logo" value="${esc(s.logo||'')}" placeholder="assets/img/logo.jpg" style="flex:1">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="pickLogo()">Upload…</button>
+      </div>
+      ${s.logo?`<img src="../${esc(s.logo)}" alt="logo preview" style="height:56px;width:56px;object-fit:cover;border-radius:13px;margin-top:.7rem;border:1px solid var(--line)">`:''}
+    </div>
+    <h3 style="margin:1.5rem 0 .9rem">Contact &amp; social</h3>
+    <div class="grid2">
+      ${field('Company name','s_company',s.company)}
+      ${field('Email','s_email',s.email)}
+      ${field('Phone (display)','s_phone',s.phone)}
+      ${field('Phone (dial, e.g. +15551234567)','s_phone_href',s.phone_href)}
+      ${field('Location','s_location',s.location)}
+      ${field('Response time','s_response_time',s.response_time)}
+      ${field('LinkedIn URL','s_linkedin',s.linkedin)}
+      ${field('GitHub URL','s_github',s.github)}
+      ${field('X / Twitter URL','s_x',s.x)}
+    </div>
+    <h3 style="margin:1.7rem 0 .9rem">Homepage hero</h3>
+    <div class="grid2">
+      ${field('Badge (top pill text)','s_hero_badge',s.hero_badge)}
+      ${field('Headline accent word (gradient)','s_hero_accent',s.hero_title_accent)}
+      ${field('Headline — text before accent','s_hero_before',s.hero_title_before)}
+      ${field('Headline — text after accent','s_hero_after',s.hero_title_after)}
+    </div>
+    <div class="field"><label>Hero lead paragraph</label><textarea class="textarea" id="s_hero_lead" style="min-height:80px">${esc(s.hero_lead)}</textarea></div>
+    <div class="field"><label>Rotating typewriter phrases (one per line)</label><textarea class="textarea" id="s_hero_tw" style="min-height:120px">${esc(tw)}</textarea></div>
+    <div class="field"><label>Hero background video (optional — a short muted clip plays behind the hero; leave blank for the animated particles)</label>
+      <div style="display:flex;gap:.5rem"><input class="input" id="s_hero_video" value="${esc(s.hero_video||'')}" placeholder="assets/video/hero.mp4" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickHeroVideo()">Upload…</button></div>
+      <p class="muted" style="font-size:.78rem;margin-top:.4rem">Plays faintly behind the hero in dark mode on desktop only. Keep uploads small (≈ under 15 MB).</p></div>
+    <div class="field"><label>Showreel video (optional — the hero "Showreel" button opens this; YouTube/Vimeo link or uploaded clip. Blank = uses the background video)</label>
+      <div style="display:flex;gap:.5rem"><input class="input" id="s_showreel" data-f="video" value="${esc(s.showreel||'')}" placeholder="https://youtu.be/…" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickImage(this,'video','video/*')">Upload…</button></div></div>
+    <h3 style="margin:1.7rem 0 .9rem">Stats</h3>
+    <div id="statsWrap">${stats}</div>`;
+}
+async function saveSettings(){
+  const g = id => $('#'+id).value.trim();
+  const stats = Array.from(document.querySelectorAll('#statsWrap .statrow')).map(row=>({
+    value: row.querySelector('.statv').value.trim(),
+    suffix: row.querySelector('.statx').value.trim(),
+    label: row.querySelector('.statl').value.trim()
+  }));
+  const obj = {
+    logo:g('s_logo'),
+    company:g('s_company'), email:g('s_email'), phone:g('s_phone'), phone_href:g('s_phone_href'),
+    location:g('s_location'), response_time:g('s_response_time'), linkedin:g('s_linkedin'), github:g('s_github'), x:g('s_x'),
+    hero_badge:g('s_hero_badge'), hero_title_before:g('s_hero_before'), hero_title_accent:g('s_hero_accent'),
+    hero_title_after:g('s_hero_after'), hero_lead:$('#s_hero_lead').value.trim(),
+    hero_typewriter: $('#s_hero_tw').value.split('\n').map(x=>x.trim()).filter(Boolean),
+    hero_video: $('#s_hero_video').value.trim(),
+    showreel: $('#s_showreel').value.trim(),
+    stats
+  };
+  Object.keys(DATA.settings || {}).forEach(k => { if (!(k in obj)) obj[k] = DATA.settings[k]; }); // keep fields this form doesn't edit
+  await withSave('#saveSettings', ()=>saveFile('settings', obj, 'Update home & contact (admin)'), 'Saved ✓');
+  DATA.settings = obj;
+}
+
+/* ---------- PROJECTS ---------- */
+const SHAPES = ['robot','building','chip','eye','energy','ml','cube'];
+const CATS = ['automation','medical','retrofit','robotics','embedded','iot','control','design'];
+function sel(id,val,opts){ return `<select class="input" id="${id}">${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`; }
+const linesOf = (arr, fn) => (arr||[]).map(fn).join('\n');
+function projectCardForm(p, i){
+  return `<div class="editor-card" data-proj data-idx="${i}">
+    <div class="row-head"><span class="idx">PROJECT ${i+1}${p.slug?` · <a href="../project.html?slug=${encodeURIComponent(p.slug)}" target="_blank" style="color:var(--accent)">view page ↗</a>`:''}</span><button class="btn-danger" onclick="this.closest('[data-proj]').remove()">Remove</button></div>
+    <div class="grid2">
+      <div class="field"><label>Title</label><input class="input" data-f="title" value="${esc(p.title)}"></div>
+      <div class="field"><label>Page address (slug — lowercase-with-dashes, unique)</label><input class="input" data-f="slug" value="${esc(p.slug||'')}" placeholder="my-new-machine"></div>
+      <div class="field"><label>Client</label><input class="input" data-f="client" value="${esc(p.client||'')}"></div>
+      <div class="field"><label>Location</label><input class="input" data-f="location" value="${esc(p.location||'')}"></div>
+      <div class="field"><label>Year</label><input class="input" data-f="year" value="${esc(p.year||'')}"></div>
+      <div class="field"><label>Status (e.g. Patent pending, In production)</label><input class="input" data-f="status" value="${esc(p.status||'')}"></div>
+      <div class="field"><label>Badge text</label><input class="input" data-f="badge" value="${esc(p.badge)}"></div>
+      <div class="field"><label>Filter category</label><select class="input" data-f="category">${CATS.map(o=>`<option ${o===p.category?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="field"><label>Icon shape (used only when there is no image)</label><select class="input" data-f="shape">${SHAPES.map(o=>`<option ${o===p.shape?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="field"><label>Show on home page (featured, max 3)</label><select class="input" data-f="featured"><option value="yes" ${p.featured?'selected':''}>yes</option><option value="no" ${p.featured?'':'selected'}>no</option></select></div>
+    </div>
+    <div class="field" style="margin-top:.9rem"><label>Card description (1–2 sentences)</label><textarea class="textarea" data-f="description" style="min-height:70px">${esc(p.description)}</textarea></div>
+    <div class="field"><label>Case-study intro (shown under the title on the project page)</label><textarea class="textarea" data-f="summary" style="min-height:70px">${esc(p.summary||'')}</textarea></div>
+    <div class="field"><label>The challenge (paragraph)</label><textarea class="textarea" data-f="challenge" style="min-height:90px">${esc(p.challenge||'')}</textarea></div>
+    <div class="field"><label>What we built — one point per line (use **bold** for the lead words)</label><textarea class="textarea" data-f="solution" style="min-height:140px">${esc(linesOf(p.solution, x=>x))}</textarea></div>
+    <div class="field"><label>Key numbers — one per line: value | label (first 3 show on the home page)</label><textarea class="textarea" data-f="metrics" style="min-height:90px" placeholder="4 → 1 | Operators per station">${esc(linesOf(p.metrics, m=>`${m.value} | ${m.label}`))}</textarea></div>
+    <div class="field"><label>Gallery — one image per line: path | caption | wide (optional)</label><textarea class="textarea" data-f="gallery" style="min-height:90px" placeholder="assets/img/uploads/photo.jpg | Caption | wide">${esc(linesOf(p.gallery, g=>[g.src, g.caption||'', g.wide?'wide':''].filter((x,k)=>k<2||x).join(' | ')))}</textarea></div>
+    <div class="field"><label>Team / credits line (optional)</label><input class="input" data-f="team" value="${esc(p.team||'')}"></div>
+    <div class="field"><label>Cover image (card + top of the project page). Gallery images: upload in the Media tab, then paste the path above</label><div style="display:flex;gap:.5rem"><input class="input" data-f="image" value="${esc(p.image||'')}" placeholder="assets/img/projects/my-project.jpg" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickImage(this)">Upload…</button></div></div>
+    <div class="field"><label>Demo video (optional — YouTube/Vimeo link, or upload a clip → shows a ▶ play button)</label><div style="display:flex;gap:.5rem"><input class="input" data-f="video" value="${esc(p.video||'')}" placeholder="https://youtu.be/…  or  assets/video/demo.mp4" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickImage(this,'video','video/*')">Upload…</button></div></div>
+    <div class="grid2" style="margin-top:.4rem">
+      <div class="field"><label>Preview loop (short silent clip, 6–10 s, plays on the home page and project page)</label><div style="display:flex;gap:.5rem"><input class="input" data-f="video_loop" value="${esc(p.video_loop||'')}" placeholder="assets/video/projects/my-project-loop.mp4" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickImage(this,'video','video/*')">Upload…</button></div></div>
+      <div class="field"><label>Video poster image (still frame shown before playing)</label><div style="display:flex;gap:.5rem"><input class="input" data-f="video_poster" value="${esc(p.video_poster||'')}" placeholder="assets/img/projects/my-project/poster.jpg" style="flex:1"><button type="button" class="btn btn-ghost btn-sm" onclick="pickImage(this)">Upload…</button></div></div>
+      <div class="field"><label>Video length (e.g. 0:42)</label><input class="input" data-f="video_duration" value="${esc(p.video_duration||'')}"></div>
+      <div class="field"><label>Video shape</label><select class="input" data-f="video_portrait"><option value="no" ${p.video_portrait?'':'selected'}>landscape (16:9)</option><option value="yes" ${p.video_portrait?'selected':''}>portrait (phone, 9:16)</option></select></div>
+      <div class="field"><label>Video caption (e.g. Filmed on site at …)</label><input class="input" data-f="video_caption" value="${esc(p.video_caption||'')}"></div>
+      <div class="field"><label>Product / brand name (optional)</label><input class="input" data-f="product" value="${esc(p.product||'')}"></div>
+    </div>
+    <div class="grid2" style="margin-top:.4rem">
+      <div class="field"><label>Tags (comma-separated)</label><input class="input" data-f="tags" value="${esc((p.tags||[]).join(', '))}"></div>
+      <div class="field"><label>Result line</label><input class="input" data-f="result" value="${esc(p.result)}"></div>
+    </div>
+  </div>`;
+}
+function renderProjects(){ $('#projectsList').innerHTML = (DATA.projects||[]).map(projectCardForm).join('') || '<p class="muted">No projects yet — click “Add project”.</p>'; }
+function addProject(){ DATA.projects = collectProjects(); DATA.projects.push({title:'New project',slug:'new-project-'+(DATA.projects.length+1),badge:'Category',category:'automation',shape:'cube',featured:false,description:'',tags:[],result:'',metrics:[],solution:[],gallery:[]}); renderProjects(); }
+function collectProjects(){
+  return Array.from(document.querySelectorAll('#projectsList [data-proj]')).map(card=>{
+    const g = f => { const el = card.querySelector(`[data-f="${f}"]`); return el ? el.value.trim() : ''; };
+    const lines = f => g(f).split('\n').map(x=>x.trim()).filter(Boolean);
+    const orig = (DATA.projects||[])[+card.dataset.idx] || {};
+    const slug = (g('slug') || g('title')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return { ...orig, title:g('title'), slug, client:g('client'), location:g('location'), year:g('year'), status:g('status'),
+      category:g('category'), badge:g('badge'), shape:g('shape'), featured: g('featured')==='yes',
+      description:g('description'), summary:g('summary'), challenge:g('challenge'),
+      solution: lines('solution'),
+      metrics: lines('metrics').map(l=>{ const [value, ...rest] = l.split('|'); return { value:value.trim(), label:rest.join('|').trim() }; }),
+      gallery: lines('gallery').map(l=>{ const [src, caption='', wide=''] = l.split('|').map(x=>x.trim()); return { src, caption, ...(wide.toLowerCase()==='wide'?{wide:true}:{}) }; }),
+      team:g('team'), image:g('image'), video:g('video'), video_loop:g('video_loop'), video_poster:g('video_poster'), video_duration:g('video_duration'), video_portrait: g('video_portrait')==='yes', video_caption:g('video_caption'), product:g('product'), tags:g('tags').split(',').map(t=>t.trim()).filter(Boolean), result:g('result') };
+  });
+}
+async function saveProjects(){
+  const items = collectProjects();
+  await withSave('#saveProjects', ()=>saveFile('projects', { items }, 'Update projects (admin)'), 'Projects saved ✓');
+  DATA.projects = items;
+}
+
+/* ---------- BLOG ---------- */
+const BCATS = ['Automation','Embedded','IoT','Control','Robotics'];
+function postCardForm(p, i){
+  const body = Array.isArray(p.body) ? p.body.join('\n') : (p.body||'');
+  return `<div class="editor-card" data-post>
+    <div class="row-head"><span class="idx">POST ${i+1}</span><button class="btn-danger" onclick="this.closest('[data-post]').remove()">Remove</button></div>
+    <div class="grid2">
+      <div class="field"><label>Title</label><input class="input" data-f="title" value="${esc(p.title)}"></div>
+      <div class="field"><label>URL slug</label><input class="input" data-f="slug" value="${esc(p.slug)}"></div>
+      <div class="field"><label>Date (YYYY-MM-DD)</label><input class="input" data-f="date" value="${esc(p.date)}"></div>
+      <div class="field"><label>Category</label><select class="input" data-f="category">${BCATS.map(o=>`<option ${o===p.category?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="field"><label>Reading time</label><input class="input" data-f="reading_time" value="${esc(p.reading_time)}"></div>
+      <div class="field"><label>Featured?</label><select class="input" data-f="featured"><option value="false" ${!p.featured?'selected':''}>No</option><option value="true" ${p.featured?'selected':''}>Yes</option></select></div>
+    </div>
+    <div class="field" style="margin-top:.9rem"><label>Excerpt</label><textarea class="textarea" data-f="excerpt" style="min-height:60px">${esc(p.excerpt)}</textarea></div>
+    <div class="field"><label>Body (Markdown — supports #, lists, **bold**, code)</label><textarea class="textarea" data-f="body" style="min-height:220px;font-family:var(--font-mono);font-size:.85rem">${esc(body)}</textarea></div>
+  </div>`;
+}
+function renderBlog(){ $('#blogList').innerHTML = (DATA.blog||[]).map(postCardForm).join('') || '<p class="muted">No posts yet — click “Add post”.</p>'; }
+function addPost(){ DATA.blog = collectBlog(); DATA.blog.unshift({title:'New post',slug:'new-post',date:new Date().toISOString().slice(0,10),category:'Automation',reading_time:'5 min read',excerpt:'',featured:false,body:['Write your article here.']}); renderBlog(); }
+function collectBlog(){
+  return Array.from(document.querySelectorAll('#blogList [data-post]')).map(card=>{
+    const g = f => { const el = card.querySelector(`[data-f="${f}"]`); return el ? el.value : ''; };
+    return { title:g('title').trim(), slug:g('slug').trim(), date:g('date').trim(), category:g('category'),
+      reading_time:g('reading_time').trim(), excerpt:g('excerpt').trim(), featured:g('featured')==='true',
+      body:g('body').replace(/\r/g,'').split('\n') };
+  });
+}
+async function saveBlog(){
+  const posts = collectBlog();
+  await withSave('#saveBlog', ()=>saveFile('blog', { posts }, 'Update blog (admin)'), 'Blog saved ✓');
+  DATA.blog = posts;
+}
+
+/* ---------- helpers ---------- */
+async function withSave(btnSel, fn, okMsg){
+  const btn = $(btnSel); const label = btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Saving…';
+  try{ await fn(); toast(okMsg, 'ok'); }
+  catch(e){ toast('Save failed: '+e.message, 'err'); }
+  finally{ btn.disabled=false; btn.textContent=label; }
+}
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id==='panel-'+name));
+}
+
+/* ---------- SERVICES ---------- */
+const SVC_ICONS = ['gear','chip','broadcast','sliders','cube','shield'];
+function serviceForm(s,i){
+  return `<div class="editor-card" data-svc>
+    <div class="row-head"><span class="idx">SERVICE ${i+1}</span><button class="btn-danger" onclick="this.closest('[data-svc]').remove()">Remove</button></div>
+    <div class="grid2">
+      <div class="field"><label>Title</label><input class="input" data-f="title" value="${esc(s.title)}"></div>
+      <div class="field"><label>Icon</label><select class="input" data-f="icon">${SVC_ICONS.map(o=>`<option ${o===s.icon?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="field" style="margin-top:.9rem"><label>Description</label><textarea class="textarea" data-f="description" style="min-height:70px">${esc(s.description)}</textarea></div>
+    <div class="field"><label>Feature bullets (one per line)</label><textarea class="textarea" data-f="features" style="min-height:80px">${esc((s.features||[]).join('\n'))}</textarea></div>
+  </div>`;
+}
+function renderServices(){ $('#servicesList').innerHTML = (DATA.services||[]).map(serviceForm).join('') || '<p class="muted">No services yet.</p>'; }
+function addService(){ DATA.services = collectServices(); DATA.services.push({title:'New service',icon:'gear',description:'',features:[]}); renderServices(); }
+function collectServices(){
+  return Array.from(document.querySelectorAll('#servicesList [data-svc]')).map(c=>{
+    const g=f=>{const e=c.querySelector(`[data-f="${f}"]`);return e?e.value:'';};
+    return { icon:g('icon'), title:g('title').trim(), description:g('description').trim(), features:g('features').split('\n').map(x=>x.trim()).filter(Boolean) };
+  });
+}
+async function saveServices(){ const items=collectServices(); await withSave('#saveServices',()=>saveFile('services',{items},'Update services (admin)'),'Services saved ✓'); DATA.services=items; }
+
+/* ---------- TESTIMONIALS ---------- */
+function testimonialForm(t,i){
+  return `<div class="editor-card" data-tst>
+    <div class="row-head"><span class="idx">TESTIMONIAL ${i+1}</span><button class="btn-danger" onclick="this.closest('[data-tst]').remove()">Remove</button></div>
+    <div class="grid2">
+      <div class="field"><label>Name</label><input class="input" data-f="name" value="${esc(t.name)}"></div>
+      <div class="field"><label>Role · Company</label><input class="input" data-f="role" value="${esc(t.role)}"></div>
+    </div>
+    <div class="field"><label>Stars</label><select class="input" data-f="rating">${[5,4,3,2,1].map(n=>`<option ${n===(t.rating||5)?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div class="field"><label>Quote</label><textarea class="textarea" data-f="quote" style="min-height:90px">${esc(t.quote)}</textarea></div>
+  </div>`;
+}
+function renderTestimonials(){ $('#testimonialsList').innerHTML = (DATA.testimonials||[]).map(testimonialForm).join('') || '<p class="muted">No testimonials yet.</p>'; }
+function addTestimonial(){ DATA.testimonials=collectTestimonials(); DATA.testimonials.push({name:'New client',role:'Role · Company',quote:'',rating:5}); renderTestimonials(); }
+function collectTestimonials(){
+  return Array.from(document.querySelectorAll('#testimonialsList [data-tst]')).map(c=>{
+    const g=f=>{const e=c.querySelector(`[data-f="${f}"]`);return e?e.value:'';};
+    return { name:g('name').trim(), role:g('role').trim(), quote:g('quote').trim(), rating:parseInt(g('rating'),10)||5 };
+  });
+}
+async function saveTestimonials(){ const items=collectTestimonials(); await withSave('#saveTestimonials',()=>saveFile('testimonials',{items},'Update testimonials (admin)'),'Testimonials saved ✓'); DATA.testimonials=items; }
+
+/* ---------- FAQ ---------- */
+function faqForm(f,i){
+  return `<div class="editor-card" data-faq>
+    <div class="row-head"><span class="idx">Q ${i+1}</span><button class="btn-danger" onclick="this.closest('[data-faq]').remove()">Remove</button></div>
+    <div class="field"><label>Question</label><input class="input" data-f="q" value="${esc(f.q)}"></div>
+    <div class="field"><label>Answer</label><textarea class="textarea" data-f="a" style="min-height:80px">${esc(f.a)}</textarea></div>
+  </div>`;
+}
+function renderFaq(){ $('#faqList').innerHTML = (DATA.faq||[]).map(faqForm).join('') || '<p class="muted">No questions yet.</p>'; }
+function addFaq(){ DATA.faq=collectFaq(); DATA.faq.push({q:'New question?',a:''}); renderFaq(); }
+function collectFaq(){
+  return Array.from(document.querySelectorAll('#faqList [data-faq]')).map(c=>{
+    const g=f=>{const e=c.querySelector(`[data-f="${f}"]`);return e?e.value:'';};
+    return { q:g('q').trim(), a:g('a').trim() };
+  });
+}
+async function saveFaq(){ const items=collectFaq(); await withSave('#saveFaq',()=>saveFile('faq',{items},'Update FAQ (admin)'),'FAQ saved ✓'); DATA.faq=items; }
+
+/* ---------- IMAGE UPLOAD (commits to repo via GitHub API) ---------- */
+async function uploadImage(file){
+  const name = Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9.\-_]/g,'-').toLowerCase();
+  const isVid = /^video\//.test(file.type) || /\.(mp4|webm|ogg|mov)$/i.test(file.name);
+  const path = (isVid ? 'assets/video/' : 'assets/img/uploads/') + name + (isVid ? '.vid' : '');
+  if (isVid) file = new Blob([await VidLock.crypt(name, 0, await file.arrayBuffer())]); // locked, so the clip only plays on the website
+  const b64 = await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(file); });
+  const resp = await ghFetch(`/repos/${CONFIG.repo}/contents/${path}`, { method:'PUT', body: JSON.stringify({ message:'Upload '+name+' (admin)', content:b64, branch:CONFIG.branch }) });
+  if(!resp.ok){ const e=await resp.json().catch(()=>({})); throw new Error(e.message||'upload failed'); }
+  return path;
+}
+function pickImage(btn, field, accept){
+  field = field || 'image'; accept = accept || 'image/*';
+  const inp = btn.parentElement.querySelector(`[data-f="${field}"]`);
+  const f = document.createElement('input'); f.type='file'; f.accept=accept;
+  f.onchange = async ()=>{ if(!f.files[0]) return; const lbl=btn.textContent; btn.disabled=true; btn.textContent='…'; try{ inp.value = await uploadImage(f.files[0]); toast('Uploaded ✓','ok'); }catch(e){ toast('Upload failed: '+e.message,'err'); } finally{ btn.disabled=false; btn.textContent=lbl; } };
+  f.click();
+}
+function pickHeroVideo(){
+  const inp = document.getElementById('s_hero_video');
+  const f = document.createElement('input'); f.type='file'; f.accept='video/*';
+  f.onchange = async ()=>{ if(!f.files[0]) return; toast('Uploading video…','info'); try{ inp.value = await uploadImage(f.files[0]); toast('Video uploaded — click Save to apply.','ok'); }catch(e){ toast('Upload failed: '+e.message,'err'); } };
+  f.click();
+}
+function pickLogo(){
+  const inp = document.getElementById('s_logo');
+  const f = document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.onchange = async ()=>{ if(!f.files[0]) return; toast('Uploading logo…','info'); try{ inp.value = await uploadImage(f.files[0]); toast('Logo uploaded — click Save to apply it everywhere.','ok'); }catch(e){ toast('Upload failed: '+e.message,'err'); } };
+  f.click();
+}
+async function doMediaUpload(){
+  const f = $('#mediaFile'); if(!f.files || !f.files[0]){ toast('Pick an image first.','err'); return; }
+  const btn=$('#mediaBtn'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Uploading…';
+  try{
+    const path = await uploadImage(f.files[0]);
+    $('#mediaResult').innerHTML = `<div class="editor-card">Uploaded ✓<br><code style="word-break:break-all">${path}</code><br><button class="btn btn-ghost btn-sm" style="margin-top:.6rem" onclick="navigator.clipboard.writeText('${path}').then(()=>toast('Path copied','ok'))">Copy path</button>${/\.vid$/.test(path) ? '' : ` <a class="btn btn-ghost btn-sm" style="margin-top:.6rem" href="../${path}" target="_blank">Open</a>`}</div>`;
+    toast('Uploaded ✓','ok');
+  }catch(e){ toast('Upload failed: '+e.message,'err'); }
+  finally{ btn.disabled=false; btn.textContent='Upload'; }
+}
+
+/* ---------- auto-login ---------- */
+(function(){
+  const t = localStorage.getItem('inv_token'), r = localStorage.getItem('inv_repo');
+  if(t && r){ $('#tokenInput').value=t; $('#repoInput').value=r; handleLogin(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights: Machine Retrofit, AI Inspection & Automation | INVENTRA</title>
+  <meta name="description" content="Practical articles from INVENTRA engineers on modifying imported machines, visual inspection by eye or AI, industrial automation, firmware and sensor networks.">
+  <meta name="theme-color" content="#07090d">
+  <link rel="canonical" href="https://inventradas.github.io/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="INVENTRA">
+  <meta property="og:title" content="Insights: Machine Retrofit, AI Inspection & Automation | INVENTRA">
+  <meta property="og:description" content="Practical articles from INVENTRA engineers on modifying imported machines, visual inspection by eye or AI, industrial automation, firmware and sensor networks.">
+  <meta property="og:url" content="https://inventradas.github.io/blog.html">
+  <meta property="og:image" content="https://inventradas.github.io/assets/img/og/insights.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/img/logo.jpg">
+  <link rel="manifest" href="site.webmanifest">
+  <!--ld--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","url":"https://inventradas.github.io/blog.html","name":"INVENTRA Insights","publisher":{"@id":"https://inventradas.github.io/#org"},"blogPost":[{"@type":"BlogPosting","headline":"How to Modify an Imported Machine That Came With No Documentation","url":"https://inventradas.github.io/modify-imported-machine-without-documentation.html","datePublished":"2026-12-22"},{"@type":"BlogPosting","headline":"Visual Inspection by Eye or by AI: What the Numbers Say","url":"https://inventradas.github.io/visual-inspection-by-eye-or-ai.html","datePublished":"2026-12-21"},{"@type":"BlogPosting","headline":"Building Reliable Industrial IoT Sensor Networks","url":"https://inventradas.github.io/reliable-iiot-sensor-networks.html","datePublished":"2026-03-05"},{"@type":"BlogPosting","headline":"Production-Ready ESP32 Firmware: A Field Guide","url":"https://inventradas.github.io/production-ready-esp32-firmware.html","datePublished":"2026-02-10"},{"@type":"BlogPosting","headline":"The Future of Industrial Automation in 2026","url":"https://inventradas.github.io/future-of-industrial-automation-2026.html","datePublished":"2026-01-15"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://inventradas.github.io/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://inventradas.github.io/blog.html"}]}]}</script><!--/ld-->
+  <link rel="alternate" type="application/rss+xml" title="INVENTRA Insights" href="feed.xml">
+  <script>(function(){try{var t=localStorage.getItem('inventra-theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=e5cfea9c">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="INVENTRA home"><img data-logo src="assets/img/logo.jpg" alt="" width="38" height="38"><span class="wm"><b>INVEN<i>TRA</i></b><small>Design · Automation</small></span></a>
+      <ul class="nav-links">
+        <li><a href="projects.html">Work</a></li>
+        <li><a href="services.html">Capabilities</a></li>
+        <li><a href="purpose.html">Purpose</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Insights</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <a class="btn btn-primary btn-sm" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><div><span></span><span></span></div></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <a href="index.html">Home</a><a href="projects.html">Work</a><a href="services.html">Capabilities</a><a href="purpose.html">Purpose</a><a href="about.html">About</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a>
+    <a class="btn btn-primary btn-lg" href="contact.html">Start a project</a>
+  </nav>
+
+  <main id="main">
+    <section class="page-hero bg-grid">
+      <div class="container inner">
+        <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">Home</a><span>/</span><span>Insights</span></nav>
+        <span class="eyebrow" data-reveal="2">Insights</span>
+        <h1 data-reveal="3">Notes from <span class="grad-text">the workshop.</span></h1>
+        <p class="lead" data-reveal="4">What we learn on real machines, written down for engineers who will meet the same problems.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:clamp(1rem,3vw,2rem)">
+      <div class="container">
+        <div id="blog-featured" data-v="2u545z"><!--pre--><a class="post featured" href="modify-imported-machine-without-documentation.html" data-reveal><div style="display:flex;flex-direction:column;gap:1rem"><span class="badge">Featured · Retrofit</span><h3>How to Modify an Imported Machine That Came With No Documentation</h3><p>The manual is missing, the supplier has gone quiet and the machine has to run a different product. Here is the order we work in, and why the first week changes nothing.</p><div class="meta"><span>22 Dec 2026</span><span>6 min read</span></div><span class="link-arrow">Read article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="art" aria-hidden="true"><img src="assets/img/projects/syringe-packing-line/poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div></a><!--/pre--></div>
+        <div class="filters" data-filter-target="#blog-grid" role="group" aria-label="Filter articles">
+          <button class="filter active" type="button" data-f="all">All</button>
+          <button class="filter" type="button" data-f="automation">Automation</button>
+          <button class="filter" type="button" data-f="retrofit">Retrofit</button>
+          <button class="filter" type="button" data-f="ai inspection">AI inspection</button>
+          <button class="filter" type="button" data-f="embedded">Embedded</button>
+          <button class="filter" type="button" data-f="iot">IoT</button>
+        </div>
+        <div class="grid grid-3" id="blog-grid" data-v="1uqoqr4"><!--pre-->
+    <a href="visual-inspection-by-eye-or-ai.html" class="post" data-cat="ai inspection" data-reveal>
+      <span class="badge">AI inspection</span>
+      <h3>Visual Inspection by Eye or by AI: What the Numbers Say</h3>
+      <p>Professional inspectors in a large US study caught 85% of defects and threw away 35% of the good parts. Here is what that means for a pharmaceutical line, and where cameras fall short too.</p>
+      <div class="meta"><span>21 Dec 2026</span><span>5 min read</span></div>
+      <span class="link-arrow">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a href="reliable-iiot-sensor-networks.html" class="post" data-cat="iot" data-reveal>
+      <span class="badge">IoT</span>
+      <h3>Building Reliable Industrial IoT Sensor Networks</h3>
+      <p>Topology, protocols and security choices that make IIoT deployments dependable at scale.</p>
+      <div class="meta"><span>5 Mar 2026</span><span>7 min read</span></div>
+      <span class="link-arrow">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a href="production-ready-esp32-firmware.html" class="post" data-cat="embedded" data-reveal>
+      <span class="badge">Embedded</span>
+      <h3>Production-Ready ESP32 Firmware: A Field Guide</h3>
+      <p>From watchdogs to safe configuration — the patterns that keep embedded fleets alive in the field.</p>
+      <div class="meta"><span>10 Feb 2026</span><span>8 min read</span></div>
+      <span class="link-arrow">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+    <a href="future-of-industrial-automation-2026.html" class="post" data-cat="automation" data-reveal>
+      <span class="badge">Automation</span>
+      <h3>The Future of Industrial Automation in 2026</h3>
+      <p>Cobots, edge AI and digital twins are reshaping the factory floor. Here&#39;s what actually matters — and the hype to ignore.</p>
+      <div class="meta"><span>15 Jan 2026</span><span>6 min read</span></div>
+      <span class="link-arrow">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a><!--/pre--></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <span class="eyebrow" style="color:#5eead4">Let's build</span>
+          <h2 class="mt-2">Have a problem worth writing about? Let's solve it first.</h2>
+          <p>Tell us about it. An engineer, not a salesperson, will reply within one business day.</p>
+          <div class="actions"><a class="btn btn-primary btn-lg" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-ghost btn-lg" data-mail href="mailto:inventradas@gmail.com">inventradas@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="brand" href="index.html" aria-label="INVENTRA home"><img data-logo src="assets/img/logo.jpg" alt="" width="38" height="38"><span class="wm"><b>INVEN<i>TRA</i></b><small>Design · Automation</small></span></a>
+          <p>Special-purpose machines, PLC automation and medical devices, designed, built and commissioned end to end.</p>
+          <div class="socials">
+            <a href="#" aria-label="LinkedIn" data-empty><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21H9z"/></svg></a>
+            <a href="#" aria-label="GitHub" data-empty><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+            <a href="#" aria-label="X" data-empty><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.1 4.7H5.3z"/></svg></a>
+          </div>
+          <form class="lead-box hidden" data-lead-form novalidate>
+            <label for="lead-email">Leave your email and an engineer will contact you.</label>
+            <div class="r"><input class="input" id="lead-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required><button class="btn btn-ghost btn-sm" type="submit">Send</button></div>
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+            <p class="s" role="status">We use it only to reply to you.</p>
+          </form>
+        </div>
+        <div><h4>Work</h4><ul><li><a href="syringe-packing-line.html">Syringe packing line</a></li><li><a href="rehabilitation-device.html">Rehabilitation system</a></li><li><a href="tube-winding-retrofit.html">Tube-winder retrofit</a></li><li><a href="projects.html">All projects</a></li></ul></div>
+        <div><h4>Company</h4><ul><li><a href="services.html">Capabilities</a></li><li><a href="purpose.html">Why we exist</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Insights</a></li><li><a href="inspector-challenge.html">Inspection challenge</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a data-mail data-cms="email" href="mailto:inventradas@gmail.com">inventradas@gmail.com</a></li><li class="hidden" data-cms-wrap="phone"><a data-tel data-cms="phone" href="#"></a></li><li><span data-cms="location" style="color:var(--text-soft);font-size:.93rem">Peshawar, Pakistan · working with clients worldwide</span></li></ul></div>
+      </div>
+      <div class="foot-big" aria-hidden="true">INVENTRA</div>
+      <div class="foot-bottom"><span>© <span data-year>2026</span> <span data-company>INVENTRA Solutions</span></span><span><a href="privacy.html">Privacy</a> · Designed, engineered &amp; built in-house</span></div>
+    </div>
+  </footer>
+  <button class="icon-btn to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <script src="assets/js/app.js?v=18e6d4d4" defer></script>
+</body>
+</html>

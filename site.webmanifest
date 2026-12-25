@@ -1,0 +1,13 @@
+{
+  "name": "INVENTRA",
+  "short_name": "INVENTRA",
+  "description": "Special-purpose machines, PLC automation, AI inspection and medical devices from Peshawar, Pakistan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "icons": [
+    { "src": "assets/img/logo.jpg", "sizes": "360x360", "type": "image/jpeg", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

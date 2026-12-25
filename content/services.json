@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "icon": "eye",
+      "featured": true,
+      "title": "AI Defect Detection on High-Speed Production Lines",
+      "description": "Our core skill. Camera inspection built on the latest deep-learning vision techniques checks every part on high-speed production lines, finds the defects a human eye misses and tells the machine to reject them, without slowing the line.",
+      "features": ["Deep-learning defect detection & classification", "Anomaly detection that learns from good parts, so rare defects are still caught", "Real-time inference at full line speed, linked to PLC accept / reject", "Defect images & logs kept for GMP traceability"]
+    },
+    {
+      "icon": "cube",
+      "title": "Special-Purpose Machine Design",
+      "description": "Complete machines designed around your product: frames, conveyors, flippers, stackers and fixtures, modelled in SolidWorks and released as fabrication-ready drawings.",
+      "features": ["SolidWorks 3D design & assemblies", "Aluminium-profile frames, conveyors, mechanisms", "Laser-cut DXF & machining drawings by phase", "Design for hygiene (GMP), assembly & maintenance"]
+    },
+    {
+      "icon": "gear",
+      "title": "PLC Automation & Motion Control",
+      "description": "Control logic that runs the machine: sequencing, counting, batching and multi-axis motion on Siemens and Mitsubishi platforms, written to be read and maintained.",
+      "features": ["Siemens S7-1200 / TIA Portal (SCL, LAD)", "Mitsubishi FX3U / GX Works2 (ladder)", "Servo, closed-loop stepper, VFD & pneumatics", "State-machine architecture, alarms & interlocks"]
+    },
+    {
+      "icon": "shield",
+      "title": "Machine Retrofit & Reverse Engineering",
+      "description": "Imported machine with no documentation, or one you need to change for a new product or a cheaper material? We recover how it works, make the change and add the safety it was missing.",
+      "features": ["Undocumented Chinese & imported machines", "Program audit & repair, verified on the machine", "HMI remapping & I/O recovery", "Safety interlocks & fault diagnostics"]
+    },
+    {
+      "icon": "chip",
+      "title": "Embedded Systems & Medical Devices",
+      "description": "Firmware for motorised devices that must be precise and safe: closed-loop motion, redundant sensing and fail-safe behaviour, from bench prototype to clinic.",
+      "features": ["ESP32 / ESP32-S3 firmware (C/C++)", "Stepper & DC motor control, limit & stall logic", "Redundant sensing & safety state machines", "Wireless multi-module architectures"]
+    },
+    {
+      "icon": "sliders",
+      "title": "HMI, Web HMI & Apps",
+      "description": "Interfaces operators can actually use: touch panels, web HMIs served straight from the PLC, and companion mobile apps.",
+      "features": ["PLC web-server HMIs (HTML/JS)", "LVGL touchscreen UIs on embedded displays", "Flutter mobile apps over WebSocket", "Auto, manual, calibration & troubleshoot screens"]
+    },
+    {
+      "icon": "broadcast",
+      "title": "Prototyping, Build & Commissioning",
+      "description": "We do not stop at drawings. We build, wire, test and commission, and hand over documentation your maintenance team can work from.",
+      "features": ["3D-printed & laser-cut prototype parts", "Wiring guides, tag tables & I/O lists", "Bench testing with simulation/test modes", "On-site commissioning & operator training"]
+    }
+  ]
+}
