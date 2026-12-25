@@ -76,6 +76,13 @@
   // play and pause that also work while the address is still being prepared
   const playVid = (v) => { v._want = true; return Promise.resolve(v._wait).then(() => v._want ? v.play() : undefined); };
   const pauseVid = (v) => { v._want = false; v.pause(); };
+  // a closed film must stop downloading, or it slows down the next one
+  const dropVid = (v) => { v._want = false; v.pause(); v.removeAttribute('src'); v.load(); };
+  // start once 4 seconds are ready, instead of waiting for the browser's much larger reserve
+  const startSoon = (v) => {
+    const go = () => { if (v.isConnected && v.paused && !v._pressed && (v.readyState === 4 || (v.buffered.length && v.buffered.end(0) >= 4))) v.play().catch(() => {}); };
+    v.addEventListener('progress', go); v.addEventListener('canplay', go);
+  };
   const setVid = (v, u) => {
     v._has = true;
     if (!isLocked(u)) { v.src = u; return; }
@@ -207,12 +214,12 @@
       lb = document.createElement('div'); lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
       lb.innerHTML = '<div class="lb-inner"><button class="lb-close" aria-label="Close">✕</button><div class="lb-frame"></div><div class="lb-cap"></div></div>';
       document.body.appendChild(lb);
-      const close = () => { lb.classList.remove('open'); $('.lb-frame', lb).innerHTML = ''; document.body.style.overflow = ''; $$('video[data-inview="1"]').forEach(v => playVid(v).catch(() => {})); };
+      const close = () => { lb.classList.remove('open'); const old = $('.lb-frame video', lb); $('.lb-frame', lb).innerHTML = ''; if (old) dropVid(old); document.body.style.overflow = ''; $$('video[data-inview="1"]').forEach(v => playVid(v).catch(() => {})); };
       lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) close(); });
       addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
     }
     const f = $('.lb-frame', lb); f.className = 'lb-frame' + (isImg ? ' img' : '') + (portrait ? ' portrait' : ''); f.innerHTML = html;
-    $$('video.film-loop, .case-media video, .cs-media video').forEach(pauseVid); const film = $('video[data-vid]', f); if (film) setVid(film, film.dataset.vid);
+    $$('video.film-loop, .case-media video, .cs-media video').forEach(pauseVid); const film = $('video[data-vid]', f); if (film) { setVid(film, film.dataset.vid); startSoon(film); }
     $('.lb-cap', lb).textContent = cap || '';
     lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('.lb-close', lb).focus();
   };
