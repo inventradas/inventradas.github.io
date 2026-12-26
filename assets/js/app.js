@@ -86,7 +86,7 @@
   const setVid = (v, u) => {
     v._has = true;
     if (!isLocked(u)) { v.src = u; return; }
-    const stream = () => { v.src = 'play/' + u.replace(/^.*?assets\/video\//, '').replace(/\.vid$/i, ''); };
+    const stream = () => { v.src = 'play/' + u.replace(/^.*?assets\/video\//, '').replace(/\.vid$/i, '') + (v.controls ? '?film' : ''); }; // ?film: sw.js loads these before background clips
     const whole = () => {
       let note = null;
       if (v.controls && v.parentNode) { note = document.createElement('span'); note.className = 'vid-load'; note.textContent = 'Loading the film…'; v.parentNode.appendChild(note); }

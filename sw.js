@@ -4,7 +4,7 @@
 importScripts('assets/js/vid-core.js');
 const SCOPE = self.registration.scope;
 const PLAY = new URL('play/', SCOPE).pathname;
-const FIRST = 192 * 1024, PIECE = 512 * 1024; // a small first piece, so playback starts quickly
+const FIRST = 192 * 1024, PIECE = 512 * 1024, CLIP = 256 * 1024; // a small first piece, so playback starts quickly
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -26,7 +26,11 @@ const get = async (url, opt, left = 2) => {
 // the server's version mark, so the browser never mixes pieces of an old and a new file
 const mark = (r) => { const o = {}; for (const k of ['ETag', 'Last-Modified']) if (r.headers.get(k)) o[k] = r.headers.get(k); return o; };
 
-const serve = async (req, path) => {
+// background clips wait while a film is loading, so the film gets the whole connection (20 seconds at most)
+let films = 0, quiet = 0;
+const myTurn = async () => { for (const end = Date.now() + 20000; (films || Date.now() < quiet) && Date.now() < end;) await new Promise(ok => setTimeout(ok, 120)); };
+
+const serve = async (req, path, film) => {
   const player = req.destination === 'video' || (req.destination === '' && req.mode === 'no-cors');
   if (!player || req.method !== 'GET') return notFound();
   const file = new URL('assets/video/' + path.slice(PLAY.length) + '.vid', SCOPE).href;
@@ -37,8 +41,9 @@ const serve = async (req, path) => {
     const all = await VidLock.crypt(file, 0, await r.arrayBuffer());
     return new Response(all, { status: 200, headers: { ...head, ...mark(r), 'Content-Length': String(all.byteLength) } });
   }
+  if (!film) await myTurn();
   const from = Number(range[1]), start = from - (from % 16);
-  const to = Math.min(range[2] ? Number(range[2]) : Infinity, from + (from ? PIECE : FIRST) - 1);
+  const to = Math.min(range[2] ? Number(range[2]) : Infinity, from + (!from ? FIRST : film ? PIECE : CLIP) - 1);
   const r = await get(file, { headers: { Range: `bytes=${start}-${to}` } });
   if (r.status === 416) return new Response(null, { status: 416, headers: { 'Content-Range': r.headers.get('content-range') || 'bytes */*' } });
   if (!r.ok) return notFound();
@@ -52,5 +57,7 @@ const serve = async (req, path) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== self.location.origin || !u.pathname.startsWith(PLAY)) return;
-  e.respondWith(serve(e.request, u.pathname).catch(notFound));
+  const film = u.search === '?film';
+  if (film) films++;
+  e.respondWith(serve(e.request, u.pathname, film).catch(notFound).finally(() => { if (film) { films--; quiet = Date.now() + 400; } }));
 });
